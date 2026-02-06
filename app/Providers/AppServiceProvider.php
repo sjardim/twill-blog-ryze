@@ -2,6 +2,8 @@
 
 namespace App\Providers;
 
+use A17\Twill\Facades\TwillNavigation;
+use A17\Twill\View\Components\Navigation\NavigationLink;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
@@ -24,6 +26,15 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         $this->configureDefaults();
+
+        TwillNavigation::addLink(
+            NavigationLink::make()
+                ->title('Blog')
+                ->forModule('blogs')
+                ->setChildren([                    
+                    NavigationLink::make()->forModule('categories')->title('Categories'),
+                ])
+        );
     }
 
     /**
